@@ -20,7 +20,7 @@ function c86784733.initial_effect(c)
 	c:RegisterEffect(e2)
 end
 function c86784733.filter(c)
-	return c:IsFaceup() and c:IsLevelBelow(4)
+	return c:IsFaceup() and c:IsLevelBelow(4) and c:GetOriginalLevel()>0
 end
 function c86784733.target(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
 	if chkc then return chkc:IsLocation(LOCATION_MZONE) and chkc:IsControler(tp) and c86784733.filter(chkc) end

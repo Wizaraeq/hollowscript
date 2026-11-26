@@ -22,8 +22,8 @@ function c31712840.spcon(e,tp,eg,ep,ev,re,r,rp)
 end
 function c31712840.spcost(e,tp,eg,ep,ev,re,r,rp,chk)
 	local lp=Duel.GetLP(tp)
-	if chk==0 then return Duel.CheckLPCost(tp,lp-10,true) end
-	Duel.PayLPCost(tp,lp-10,true)
+	if chk==0 then return Duel.CheckLPCost(tp,lp-10) end
+	Duel.PayLPCost(tp,lp-10)
 end
 function c31712840.spfilter(c,e,tp)
 	return c:IsSetCard(0x107f) and c:IsCanBeSpecialSummoned(e,0,tp,false,false,POS_FACEUP)
@@ -46,14 +46,11 @@ function c31712840.spop(e,tp,eg,ep,ev,re,r,rp)
 		local e1=Effect.CreateEffect(c)
 		e1:SetType(EFFECT_TYPE_SINGLE)
 		e1:SetCode(EFFECT_SET_ATTACK)
-		e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
 		e1:SetValue(tc:GetAttack()*2)
 		e1:SetReset(RESET_EVENT+RESETS_STANDARD)
 		tc:RegisterEffect(e1)
 		local e2=e1:Clone()
 		e2:SetCode(EFFECT_INDESTRUCTABLE_EFFECT)
-		e2:SetProperty(EFFECT_FLAG_SINGLE_RANGE+EFFECT_FLAG_CANNOT_DISABLE)
-		e2:SetRange(LOCATION_MZONE)
 		e2:SetValue(1)
 		tc:RegisterEffect(e2)
 		local e3=e2:Clone()
@@ -71,7 +68,6 @@ function c31712840.spop(e,tp,eg,ep,ev,re,r,rp)
 		if tc2 then
 			Duel.ShuffleDeck(tp)
 			Duel.MoveSequence(tc2,SEQ_DECKTOP)
-			Duel.ConfirmDecktop(tp,1)
 		end
 	end
 end

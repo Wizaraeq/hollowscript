@@ -1,5 +1,6 @@
 --アーマード・サイバーン
 function c67159705.initial_effect(c)
+	aux.AddCodeList(c,70095154)
 	aux.EnableUnionAttribute(c,c67159705.filter)
 	--destroy
 	local e5=Effect.CreateEffect(c)

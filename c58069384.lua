@@ -1,5 +1,6 @@
 --サイバー・ドラゴン・ノヴァ
 function c58069384.initial_effect(c)
+	aux.AddCodeList(c,70095154)
 	--xyz summon
 	aux.AddXyzProcedure(c,aux.FilterBoolFunction(Card.IsRace,RACE_MACHINE),5,2)
 	c:EnableReviveLimit()
