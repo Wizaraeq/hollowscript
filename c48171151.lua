@@ -44,9 +44,25 @@ function s.initial_effect(c)
 		local ge1=Effect.CreateEffect(c)
 		ge1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
 		ge1:SetCode(EVENT_DESTROYED)
-		ge1:SetCondition(s.regcon)
-		ge1:SetOperation(s.regop)
+		ge1:SetOperation(s.checkop)
 		Duel.RegisterEffect(ge1,0)
+		local ge2=Effect.CreateEffect(c)
+		ge2:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+		ge2:SetCode(EVENT_DESTROYED)
+		ge2:SetCondition(s.regcon)
+		ge2:SetOperation(s.regop)
+		Duel.RegisterEffect(ge2,0)
+	end
+end
+function s.checkop(e,tp,eg,ep,ev,re,r,rp)
+	local tc=eg:GetFirst()
+	while tc do
+		if tc:IsLocation(LOCATION_GRAVE+LOCATION_REMOVED) then
+			tc:RegisterFlagEffect(id,RESET_EVENT+0x1f20000+RESET_PHASE+PHASE_END,0,1)
+		elseif tc:IsLocation(LOCATION_EXTRA) then
+			tc:RegisterFlagEffect(id,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)
+		end
+		tc=eg:GetNext()
 	end
 end
 function s.spcfilter(c,tp)
@@ -54,7 +70,12 @@ function s.spcfilter(c,tp)
 		and c:GetOriginalType()&TYPE_MONSTER~=0 and c:IsPreviousLocation(LOCATION_ONFIELD)
 end
 function s.regcon(e,tp,eg,ep,ev,re,r,rp)
-	return eg:IsExists(s.spcfilter,1,nil,tp)
+	local v=0
+	if eg:IsExists(s.spcfilter,1,nil,0) then v=v+1 end
+	if eg:IsExists(s.spcfilter,1,nil,1) then v=v+2 end
+	if v==0 then return false end
+	e:SetLabel(({0,1,PLAYER_ALL})[v])
+	return true
 end
 function s.regop(e,tp,eg,ep,ev,re,r,rp)
 	Duel.RaiseEvent(eg,EVENT_CUSTOM+id,re,r,rp,ep,e:GetLabel())
@@ -85,7 +106,7 @@ function s.pop(e,tp,eg,ep,ev,re,r,rp)
 	end
 end
 function s.spcon1(e,tp,eg,ep,ev,re,r,rp)
-	return ev==tp
+	return ev==tp or ev==PLAYER_ALL
 end
 function s.spfilter1(c,e,tp)
 	if not c:IsCanBeSpecialSummoned(e,0,tp,false,false) or not c:IsControler(tp) then return false end
