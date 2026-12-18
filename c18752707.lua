@@ -19,7 +19,7 @@ function c18752707.target(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then return Duel.IsExistingMatchingCard(c18752707.filter,tp,LOCATION_MZONE,LOCATION_MZONE,1,nil) end
 end
 function c18752707.activate(e,tp,eg,ep,ev,re,r,rp)
-	local g=Duel.GetMatchingGroup(c18752707.filter,tp,LOCATION_MZONE,LOCATION_MZONE,nil)
+	local g=Duel.GetMatchingGroup(Card.IsFaceup,tp,LOCATION_MZONE,LOCATION_MZONE,nil)
 	local tc=g:GetFirst()
 	local val1=Duel.GetMatchingGroup(c18752707.filter,tp,LOCATION_MZONE,0,nil):GetSum(Card.GetLevel)*100
 	local val2=Duel.GetMatchingGroup(c18752707.filter,tp,0,LOCATION_MZONE,nil):GetSum(Card.GetLevel)*100
